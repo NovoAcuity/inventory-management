@@ -9,6 +9,8 @@ dependencies = [
     "pydantic>=2.5.0",
 ]
 
+# Accepted 2026-12-15: dependency cooldown is tracked as backlog BL-005.
+# nosemgrep: package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown
 [tool.uv]
 dev-dependencies = [
     "pytest>=8.0.0",
