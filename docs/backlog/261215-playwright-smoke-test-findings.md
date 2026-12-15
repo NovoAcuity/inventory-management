@@ -3,7 +3,7 @@ date: 2026-12-15
 source: Playwright MCP click-through of all six nav tabs (localhost:3000, API localhost:8001)
 base_commit: 5d17bf1
 status: open
-items: [BL-001, BL-002, BL-003, BL-004]
+items: [BL-001, BL-002, BL-003, BL-004, BL-005, BL-006, BL-007]
 ---
 
 # Playwright smoke-test findings
@@ -86,3 +86,51 @@ Reports triggers BL-002.
   purchase-order routes, and settle on one field name.
 - **Done when:** no component warning on Overview; clicking "Create PO"
   opens the popup and the new order shows as linked on the shortage row.
+
+## Accepted scanner warnings
+
+The first full Semgrep scan before the PR push flagged four warnings that
+predate this branch. The operator ruled on 2026-12-15 to accept them for
+now: each carries an inline `nosemgrep` marker with a reason, and each is
+tracked below. Remove the marker when the item is done.
+
+## BL-005 No install delay for new package versions
+
+- **Status:** open (accepted for now)
+- **Likelihood:** Occasional. Needs a malicious or broken release to land
+  within days of an install.
+- **Impact:** A fresh install could pull a just-published bad package.
+- **Where:** `client/.npmrc` (rule
+  `npm-missing-minimum-release-age`) and the `[tool.uv]` table in
+  `server/pyproject.toml` (rule `uv-missing-dependency-cooldown`).
+- **Fix:** add `min-release-age = 7` to `client/.npmrc` and
+  `exclude-newer = "7 days"` under `[tool.uv]`. Check that the installed
+  npm and uv versions support both settings first.
+- **Done when:** both markers are removed and the scan stays clean.
+
+## BL-006 Server accepts calls from any website
+
+- **Status:** open (accepted for now)
+- **Likelihood:** Contrived for the local demo. It needs a website written
+  to target this demo's port, visited while the demo runs.
+- **Impact:** Such a site could read the demo's mock data. Grows serious
+  only if the app adds login or real data, or deploys publicly.
+- **Where:** `allow_origins=["*"]` in the CORS middleware in
+  `server/main.py` (rule `wildcard-cors`).
+- **Fix:** allow only `http://localhost:3000`, read from an environment
+  variable so a deployment can set its own.
+- **Done when:** the marker is removed and the UI still loads data.
+
+## BL-007 Translation lookup flagged as object tampering
+
+- **Status:** open (false positive, accepted)
+- **Likelihood:** Contrived. The lookup in
+  `client/src/composables/useI18n.js` only reads from the bundled
+  translation tables and never writes to an object, so no prototype can be
+  altered.
+- **Impact:** None today.
+- **Where:** the two lookup loops in `t()` (rule
+  `prototype-pollution-loop`).
+- **Fix:** none needed. Revisit only if the lookup ever assigns into an
+  object built from user input.
+- **Done when:** the lookup changes, or the rule stops flagging it.

@@ -23,14 +23,15 @@ export function useI18n() {
 
     for (const k of keys) {
       if (value && typeof value === 'object') {
-        value = value[k]
+        // Read-only lookup into the bundled translation tables, so no prototype write can happen.
+        value = value[k] // nosemgrep: javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop
       } else {
         // If translation not found, try English as fallback
         if (currentLocale.value !== 'en') {
           let fallback = translations.en
           for (const fk of keys) {
             if (fallback && typeof fallback === 'object') {
-              fallback = fallback[fk]
+              fallback = fallback[fk] // nosemgrep: javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop
             } else {
               break
             }

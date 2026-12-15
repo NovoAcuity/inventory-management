@@ -49,7 +49,8 @@ def apply_filters(items: list, warehouse: Optional[str] = None, category: Option
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    # Accepted 2026-12-15: local demo, mock data only; tracked as backlog BL-006.
+    allow_origins=["*"],  # nosemgrep: python.fastapi.security.wildcard-cors.wildcard-cors
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
