@@ -9,8 +9,10 @@ items: [BL-001, BL-002, BL-003, BL-004, BL-005, BL-006, BL-007]
 # Playwright smoke-test findings
 
 All six tabs (Overview, Inventory, Orders, Finance, Demand Forecast,
-Reports) loaded and rendered data. These four defects surfaced during the
-run. Line numbers are as of `base_commit`; re-check before editing.
+Reports) loaded and rendered data. Four defects surfaced during the run
+(BL-001 to BL-004). Three more items (BL-005 to BL-007) record scanner
+warnings accepted before the PR push; see "Accepted scanner warnings".
+Line numbers are as of `base_commit`; re-check before editing.
 
 ## How to reproduce all four
 
