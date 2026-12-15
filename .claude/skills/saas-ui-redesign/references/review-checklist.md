@@ -9,6 +9,10 @@ Report any item that fails. The redesign is not done while one fails.
 - [ ] At 1440px, the sidebar is visible on the left and the content sits beside it, with no overlap.
 - [ ] At 768px, the sidebar is hidden. The menu button opens it as a drawer. The backdrop click,
       Escape and choosing a route each close it.
+- [ ] Open the drawer at 768px, then widen the window to 1440px. The two-column layout holds and
+      no backdrop is visible.
+- [ ] At a short viewport (about 1280x600), the language switcher and profile menu stay on-screen
+      and the nav links scroll.
 - [ ] No top nav bar is left over (`header.top-nav` is gone).
 - [ ] No horizontal scrollbar at either width.
 - [ ] The top bar and filters stay pinned while the page scrolls, and nothing slides underneath

@@ -10,7 +10,7 @@ The target layout for `client/src/App.vue` and the new `client/src/components/Ap
               @show-profile-details="showProfileDetails = true"
               @show-tasks="showTasks = true" />
 
-  <!-- Backdrop only exists on narrow screens while the drawer is open -->
+  <!-- Rendered while the drawer is open; the CSS shows it only on narrow screens -->
   <div v-if="sidebarOpen" class="drawer-backdrop" @click="sidebarOpen = false"></div>
 
   <div class="app-content">
@@ -96,7 +96,12 @@ opens and the menu button (template ref) when it closes.
   background: var(--color-ink); color: var(--color-sidebar-text);
   padding: var(--space-6) var(--space-4);
 }
-.sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-8); }
+/* The nav region scrolls on short viewports so the footer (language switcher, profile menu)
+   stays on-screen. Scroll here, not on .sidebar, so the footer's upward dropdowns are not clipped. */
+.sidebar-nav {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-8);
+}
 .nav-item {
   display: flex; align-items: center; gap: var(--space-3);
   padding: var(--space-3); border-radius: var(--radius-md);
@@ -115,6 +120,9 @@ opens and the menu button (template ref) when it closes.
   padding: 0 var(--space-6);
 }
 .menu-button { display: none; }
+/* sidebarOpen can stay true after the window widens past the breakpoint. Hide the backdrop at
+   wide widths so it never becomes an in-flow grid item that breaks the two-column layout. */
+.drawer-backdrop { display: none; }
 .main-content { max-width: var(--content-max-width); margin: 0 auto; padding: var(--space-6); width: 100%; }
 
 /* Grid children default to min-width: auto, so a wide table or chart would widen the whole page */
@@ -135,7 +143,9 @@ opens and the menu button (template ref) when it closes.
     transform: translateX(0); visibility: visible; box-shadow: var(--shadow-lg);
     transition: transform var(--transition-base), visibility 0s;
   }
-  .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); z-index: 150; }
+  .drawer-backdrop {
+    display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); z-index: 150;
+  }
   .menu-button { display: inline-flex; }
 }
 ```

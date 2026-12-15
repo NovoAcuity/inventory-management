@@ -27,8 +27,10 @@ the way the root `CLAUDE.md` Quick Start says if they are not running.
   use, and the reference file to follow. Review its diff before moving on.
 - **Presentation only.** Do not change API calls (`client/src/api.js`), composables' logic, filter
   behaviour, route paths, data, or anything in `server/`.
-- **Match each file's existing script style; do not convert between styles.** `App.vue`, every view,
-  `FilterBar.vue` and `TasksModal.vue` use `export default { setup() { ... } }`. The other components,
+- **Match each file's existing script style; do not convert between styles.** `App.vue`, every view
+  except `Reports.vue`, `FilterBar.vue` and `TasksModal.vue` use `export default { setup() { ... } }`.
+  `Reports.vue` uses the Options API (`data()`, `methods`, `this.`): edit it in that style and never
+  add `setup()` or refs to it. The other components,
   including `ProfileMenu.vue` and `LanguageSwitcher.vue`, use `<script setup>`. Write the new
   `AppSidebar.vue` in the `setup()` style that `client/CLAUDE.md` documents. Keep unique `v-for` keys.
 - **Comment non-obvious layout logic**: drawer open/close state, grid breakpoints, sticky offsets.
